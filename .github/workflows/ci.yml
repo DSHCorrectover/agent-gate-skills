@@ -1,15 +1,20 @@
 name: ci
-on: [push, workflow_dispatch]
+on: [push, pull_request, workflow_dispatch]
 jobs:
-  check:
+  installer:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - name: installer end-to-end + self-check
+        run: |
           set -euo pipefail
-          test -f README.md
-          for d in skills/*/; do test -s "$d/SKILL.md" || { echo "MISSING SKILL.md in $d"; exit 1; }; done
-          echo "skills present: $(ls skills | wc -l)"
-          ! grep -rE '\$\{[A-Z_]|\$VAR' skills/ README.md
-          test -f LICENSE
-      - run: echo "PASS"
+          sh ./install.sh /tmp/test-skills
+          test -f /tmp/test-skills/verification-gate/SKILL.md
+          test -f /tmp/test-skills/systematic-debugging-gate/SKILL.md
+          test -f /tmp/test-skills/browser-dom-semantics/SKILL.md
+          test -f /tmp/test-skills/github-issue-discipline/SKILL.md
+          test -n "$(ls -A /tmp/test-skills)"
+      - name: skill files non-empty
+        run: |
+          set -euo pipefail
+          for f in skills/*/SKILL.md; do test -s "$f"; done

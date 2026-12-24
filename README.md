@@ -17,19 +17,27 @@ Most skills teach your agent *how to work* (plan, execute, debug). Those exist a
 | `browser-dom-semantics` | DOM semantic layer only; pixel clicks reserved for native dialogs; escalate after 2 unresponsive rounds |
 | `github-issue-discipline` | Attribution verification, assertion-grade triage, read-back reconciliation after posting |
 
-## Install
-
-Clone and point your harness at the `skills/` directory:
+## Install (one command, self-verifying)
 
 ```bash
-git clone https://github.com/DSHCorrectover/agent-gate-skills.git
-# Claude Code: copy skills/<name> into ~/.claude/skills/
-# Cursor / others: add skills/<name>/SKILL.md to your rules/skills path
+curl -fsSL https://raw.githubusercontent.com/DSHCorrectover/agent-gate-skills/main/install.sh | sh
 ```
+
+or, pinned to a local path:
+
+```bash
+git clone https://github.com/DSHCorrectover/agent-gate-skills.git && sh agent-gate-skills/install.sh
+```
+
+The installer verifies its own work (4/4 skill files present and on-topic, non-zero exit on any miss) — the same discipline the skills enforce. Claude Code reads `~/.claude/skills/` automatically; for other harnesses, point your skills path at the install directory.
 
 ## Commercial Services
 
 If you're running agents in production and need independent verification of their claims — security audits of agent/MCP integrations, replayable evidence dossiers, conformance testing — contact **wangguigui@correctover.com**. Independent, court-ready, re-verifiable by any third party.
+
+## Why a gate, not guidance
+
+Guidance skills make your agent *better*; gates make its claims *checkable*. If your agent says "tests pass, ready to ship", the gate demands fresh evidence in the same message and a self-refutation pass — FAIL means the claim doesn't leave.
 
 ## License
 
