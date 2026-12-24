@@ -33,7 +33,7 @@ The installer verifies its own work (4/4 skill files present and on-topic, non-z
 
 ## Commercial Services
 
-If you're running agents in production and need independent verification of their claims — security audits of agent/MCP integrations, replayable evidence dossiers, conformance testing — contact **wangguigui@correctover.com**. Independent, court-ready, re-verifiable by any third party.
+If you're running agents in production and need independent verification of their claims — security audits of agent/MCP integrations, replayable evidence dossiers, conformance testing — contact **wangguigui@correctover.com**. Independent and re-verifiable by any third party, without access to us.
 
 ## Why a gate, not guidance
 
