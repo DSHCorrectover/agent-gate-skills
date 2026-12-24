@@ -1,0 +1,15 @@
+name: ci
+on: [push, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          test -f README.md
+          for d in skills/*/; do test -s "$d/SKILL.md" || { echo "MISSING SKILL.md in $d"; exit 1; }; done
+          echo "skills present: $(ls skills | wc -l)"
+          ! grep -rE '\$\{[A-Z_]|\$VAR' skills/ README.md
+          test -f LICENSE
+      - run: echo "PASS"
