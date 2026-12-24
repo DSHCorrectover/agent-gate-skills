@@ -16,6 +16,7 @@ Most skills teach your agent *how to work* (plan, execute, debug). Those exist a
 | `systematic-debugging-gate` | Four-phase root-cause investigation before any fix; one failure → full-boundary probe, never layer-by-layer blind retries |
 | `browser-dom-semantics` | DOM semantic layer only; pixel clicks reserved for native dialogs; escalate after 2 unresponsive rounds |
 | `github-issue-discipline` | Attribution verification, assertion-grade triage, read-back reconciliation after posting |
+| `untrusted-parse-gate` | Model-generated JSON and self-reported tool manifests pass four defense lines before they are trusted: duplicate keys fail loudly, bounded depth, string-aware object scanning, strictly typed manifest bounds. Methodology credit garak (NVIDIA, MIT). |
 
 ## Install (one command, self-verifying)
 

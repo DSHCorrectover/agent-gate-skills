@@ -13,8 +13,13 @@ jobs:
           test -f /tmp/test-skills/systematic-debugging-gate/SKILL.md
           test -f /tmp/test-skills/browser-dom-semantics/SKILL.md
           test -f /tmp/test-skills/github-issue-discipline/SKILL.md
+          test -f /tmp/test-skills/untrusted-parse-gate/SKILL.md
           test -n "$(ls -A /tmp/test-skills)"
       - name: skill files non-empty
         run: |
           set -euo pipefail
           for f in skills/*/SKILL.md; do test -s "$f"; done
+      - name: untrusted-parse-gate vectors
+        run: |
+          set -euo pipefail
+          python3 skills/untrusted-parse-gate/tests/test_parse_guard.py
