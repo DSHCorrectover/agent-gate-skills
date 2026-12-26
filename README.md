@@ -43,3 +43,6 @@ Guidance skills make your agent *better*; gates make its claims *checkable*. If 
 ## License
 
 MIT. Attribution notes inside each skill where methodology builds on obra/superpowers (MIT).
+
+## Community
+Reproducible verdicts, pilot inquiries, and the discussion floor live at **[correctover.com/community](https://correctover.com/community)** · GitHub Discussions: [correctover-scan](https://github.com/DSHCorrectover/correctover-scan/discussions/3)
